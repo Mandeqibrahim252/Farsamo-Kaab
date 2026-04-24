@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farsamo-Kaab - Farsamo-yaqaannada Soomaaliyeed</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        header {
+            background: linear-gradient(90deg, #e94560, #0f3460);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(233, 69, 96, 0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .btn-register {
+            padding: 0.7rem 1.5rem;
+            background: #ffd700;
+            color: #1a1a2e;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-register:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-register i {
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #fff, #e94560, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #ccc;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            width: 350px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(233, 69, 96, 0.5);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+
+        .search-box input::placeholder {
+            color: #aaa;
+        }
+
+        .search-box button {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #e94560;
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+        }
+
+        .service-card h2 {
+            color: #ffd700;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .worker-count {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-dalbo {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-dalbo:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-view {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-view:hover {
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+        }
+
+        .view-all {
+            display: block;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .view-all a {
+            color: #ffd700;
+            text-decoration: underline;
+            font-size: 1.1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid #e94560;
+            box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+        }
+
+        .modal-content h2 {
+            color: #ffd700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .modal-form input,
+        .modal-form select,
+        .modal-form textarea {
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .modal-form input:focus,
+        .modal-form select:focus,
+        .modal-form textarea:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+
+        .modal-form button {
+            padding: 1rem;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        footer .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        footer .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        footer .footer-logo span {
+            color: #ffd700;
+        }
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        footer .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        footer .social-links a:hover {
+            background: #e94560;
+            transform: translateY(-3px);
+        }
+        footer p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        footer .contact-info {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+        
+        .category-select {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .category-select select {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: 2px solid rgba(233, 69, 96, 0.5);
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            min-width: 250px;
+        }
+        .category-select select:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        .category-select select option {
+            background: #000;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .search-box input {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-tools"></i> Farsamo<span>-Kaab</span></div>
+<nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.php"><i class="fas fa-info-circle"></i> About Us</a></li>
+                <li><a href="help.php"><i class="fas fa-question-circle"></i> Help Us</a></li>
+                <li><a href="faq.php"><i class="fas fa-comments"></i> FAQ</a></li>
+                <li><a href="skills.php"><i class="fas fa-tools"></i> Skills</a></li>
+            </ul>
+        </nav>
+        <a href="register.php" class="btn-register"><i class="fas fa-user-plus"></i> So Biir</a>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Farsamo-Kaab</h1>
+        <p>Madal isku xirta farsamo-yaqaannada Soomaaliyeed iyo macaamiisha</p>
+        
+        <div class="category-select">
+            <select id="categorySelect" onchange="window.location.href=this.value">
+                <option value="" disabled selected>Dooro Xirfadda...</option>
+                <option value="view_workers.php?xirfadda=Koronto-yaqaan">⚡ Koronto-yaqaan</option>
+                <option value="view_workers.php?xirfadda=Tuubiste">🔧 Tuubiste</option>
+                <option value="view_workers.php?xirfadda=Nadafada">🧹 Nadafada</option>
+                <option value="view_workers.php?xirfadda=Dhismaha">🏗️ Dhismaha</option>
+                <option value="view_workers.php?xirfadda=Alxayd">🔨 Alxayd</option>
+                <option value="view_workers.php?xirfadda=Biyo">💧 Biyo</option>
+                <option value="view_workers.php?xirfadda=Shidhka">🎨 Shidhka</option>
+                <option value="view_workers.php?xirfadda=Khadka">📞 Khadka</option>
+                <option value="view_workers.php?xirfadda=Mooto">🚗 Mooto</option>
+                <option value="view_workers.php?xirfadda=Cusbitaal">🏥 Cusbitaal</option>
+                <option value="view_workers.php?xirfadda=Madrasa">📚 Madrasa</option>
+                <option value="view_all.php">👥 Dhammaan</option>
+            </select>
+        </div>
+    </section>
+
+    <div class="services-container">
+        <h2 class="section-title">&#128736; Xirfadaha Available</h2>
+        
+        <div class="services">
+            <div class="service-card" id="koronto">
+                <h2><span class="service-icon">⚡</span> Koronto-yaqaan</h2>
+                <p>Farsamo-yaqaannada korontada waxaa ku hawl gala shaqooyinka korontooda, dayrka korontada, iyo habeennimo. Waxay siinayaa xalalka tamarta ee u shaqeeya ama aan u shaqeyn.</p>
+                <p class="worker-count">Farsamo-yaqaan: 4</p>
+                <div class="btn-group">
+                    <button class="btn-dalbo" onclick="openModal('koronto')">Dalbo hadda</button>
+                </div>
+            </div>
+
+            <div class="service-card" id="tuubiste">
+                <h2><span class="service-icon">🔧</span> Tuubiste</h2>
+                <p>Farsamo-yaqaannada tuubiska waxaa ku hawl gala isku xirka biyaha, soo saarida biyaha, iyo dayrka tuubiyada. Waxay hubinayaa in biyuhu si sax ah u socdaan.</p>
+                <p class="worker-count">Farsamo-yaqaan: 3</p>
+                <div class="btn-group">
+                    <button class="btn-dalbo" onclick="openModal('tuubiste')">Dalbo hadda</button>
+                </div>
+            </div>
+
+            <div class="service-card" id="nadafada">
+                <h2><span class="service-icon">🧹</span> Nadafada</h2>
+                <p>Farsamo-yaqaannada nadiafadda waxaa ku hawl gala nadiifinta, burburinta wasakhada, iyo xakamaynta caafimaadka. Waxay siinayaa deegaan nadiif ah.</p>
+                <p class="worker-count">Farsamo-yaqaan: 3</p>
+                <div class="btn-group">
+                    <button class="btn-dalbo" onclick="openModal('nadafada')">Dalbo hadda</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="view-all">
+            <a href="view_workers.php">&#128101; View Dhammaan Farsamo-yaqaannada</a>
+        </div>
+    </div>
+
+    <div class="modal" id="dalboModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <h2>Codsi Dalbis</h2>
+            <form class="modal-form" onsubmit="submitDalbo(event)">
+                <input type="text" id="magaca" placeholder="Magacaada" required>
+                <input type="tel" id="taleefanka" placeholder="Taleefanka" required>
+                <input type="text" id="qaybta" placeholder="Qaybta" readonly>
+                <textarea id="faafinta" rows="3" placeholder="Faafinta dheeri ah..."></textarea>
+                <button type="submit">Dir Codsiga</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-tools"></i> Farsamo<span>-Kaab</span>
+            </div>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/252613906775" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:mandeqi763@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2026 Farsamo-Kaab - Madal isku xirta farsamo-yaqaannada Soomaaliyeed</p>
+            <p class="contact-info">
+                <i class="fas fa-phone"></i> +252 61 390 6775 &nbsp;|&nbsp; 
+                <i class="fas fa-envelope"></i> mandeqi763@gmail.com
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function searchFarSamo() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            
+            if (searchTerm.length > 0) {
+                window.location.href = 'search.php?q=' + encodeURIComponent(searchTerm);
+            } else {
+                alert('Fadlan qor magaca farsamo-yaqaanka aad rabto!');
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchFarSamo();
+            }
+        });
+
+        function openModal(qaybta) {
+            const modal = document.getElementById('dalboModal');
+            const qaybtaInput = document.getElementById('qaybta');
+            
+            qaybtaInput.value = qaybta;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('dalboModal');
+            modal.classList.remove('active');
+        }
+
+        function submitDalbo(event) {
+            event.preventDefault();
+            
+            const magaca = document.getElementById('magaca').value;
+            const taleefanka = document.getElementById('taleefanka').value;
+            const qaybta = document.getElementById('qaybta').value;
+            const faafinta = document.getElementById('faafinta').value;
+
+            fetch('submit_dalbo.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'magaca=' + encodeURIComponent(magaca) + 
+                      '&taleefanka=' + encodeURIComponent(taleefanka) + 
+                      '&qaybta=' + encodeURIComponent(qaybta) + 
+                      '&faafinta=' + encodeURIComponent(faafinta)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Codsigadu waa loo diray farsamo-yaqaanka!');
+                    closeModal();
+                    document.querySelector('.modal-form').reset();
+                } else {
+                    alert('Khamaad ayaa dhacay. Fadlan isku day mar kale.');
+                }
+            });
+        }
+
+        document.getElementById('dalboModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
